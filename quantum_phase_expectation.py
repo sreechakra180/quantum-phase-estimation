@@ -1,5 +1,5 @@
 from qiskit import QuantumCircuit, transpile
-from qiskit.providers.aer import AerSimulator
+from qiskit_aer import AerSimulator
 from math import pi
 
 def inverse_qft(circ, qubits):
@@ -8,11 +8,11 @@ def inverse_qft(circ, qubits):
     # Swap qubits to reverse the order
     for i in range(n // 2):
         circ.swap(qubits[i], qubits[n - i - 1])
-    # Apply the inverse QFT operations
+    # Undo the phases of the lower qubits first, then apply the Hadamard gate
     for j in range(n):
+        for k in range(j):
+            circ.cp(-pi / float(2 ** (j - k)), qubits[k], qubits[j])
         circ.h(qubits[j])
-        for k in range(j + 1, n):
-            circ.cp(-pi / float(2 ** (k - j)), qubits[k], qubits[j])
 
 # Number of counting (phase estimation) qubits
 num_count = 3
@@ -35,7 +35,7 @@ qc.x(data_qubit)
 # We simulate the controlled application of the T gate (phase shift by π/4).
 angle = pi / 4
 for j in range(num_count):
-    repetitions = 2 ** (num_count - 1 - j)
+    repetitions = 2 ** j
     qc.cp(angle * repetitions, j, data_qubit)
 
 # Step 4: Apply the inverse Quantum Fourier Transform (inverse QFT).
@@ -59,3 +59,6 @@ counts = result.get_counts()
 
 print("Measurement results (counts):")
 print(counts)
+
+best = max(counts, key=counts.get)
+print(f"Most common result: {best}  ->  phase = {int(best, 2)}/{2 ** num_count}  (expected 1/8 for the T gate)")

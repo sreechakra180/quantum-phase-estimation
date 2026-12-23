@@ -1,41 +1,59 @@
-# QuantumPhaseEstimator - Qiskit Quantum Simulator
+# Quantum Phase Estimation
 
-A quantum phase estimation circuit simulator built with Qiskit, implementing the inverse Quantum Fourier Transform (QFT) and testing eigenstate phase measurements.
+Uses a simulated quantum computer to find a hidden phase.
 
-# Overview
-Simulating quantum algorithms on classical hardware is critical to verifying circuit gates before running them on expensive quantum processors. `QuantumPhaseEstimator` implements a phase estimation simulation. Built in Python using Qiskit and AerSimulator, it constructs quantum circuits, prepares counting and state qubits, applies the inverse Quantum Fourier Transform (QFT), and runs measurements, validating quantum algorithm mechanics.
+<!-- demo:start -->
+[![Watch the demo of Quantum Phase Estimation](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/thumb.jpg)](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/)
 
-# Core Engineering Highlights
-* **Inverse QFT Implementation**: Implements the inverse Quantum Fourier Transform using swap gates, Hadamard gates, and controlled phase rotations.
-* **Eigenstate Preparation**: Prepares data qubits in specific states (e.g. |1> for T gates) to test phase measurements.
-* **Qiskit Circuit Builder**: Configures quantum circuits with counting qubits, data qubits, and classical measurement registers.
-* **AerSimulator Aer Runner**: Compiles and simulates circuits on local CPU simulators, extracting measurement statistics.
+**[Watch the video](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/)** (2:45, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-# System Architecture
+**Status:** Completed - correct result
+<!-- demo:end -->
+
+## The problem
+
+Many quantum algorithms, for example for chemistry, need to measure the phase that an operation adds.
+
+## What it does
+
+- Three counting qubits
+- Inverse Fourier transform
+- 1,024 simulated runs
+- Checks against the known answer
+
+## How it works
+
 ```mermaid
-graph TD
-    Qubits[Counting & State Qubits] --> |Hadamard Gates| Superposition[Superposition State]
-    Superposition --> |Controlled Unitary Gates| Phase[Phase Encoding]
-    Phase --> |Inverse QFT Module| IQFT[Inverse QFT Qubits]
-    IQFT --> |Measurement| Register[Classical Registers]
-    Register --> |Aer Simulator| Stats[Measurement Probabilities]
+flowchart LR
+    n00["Counting qubits<br/>Three"]
+    n10["T gate<br/>Adds the phase"]
+    n20["Inverse QFT<br/>Turns phase into bits"]
+    n30["Measurement<br/>Phase = 1/8"]
+    n00 --> n10
+    n10 --> n20
+    n20 --> n30
 ```
-* **Circuit Preparer**: Sets up qubits in superposition.
-* **Phase Encoder**: Encodes phase targets using controlled unitary rotations.
-* **IQFT Module**: Applies QFT phase rotations.
-* **Simulator Core**: AerSimulator computing measurement outcomes.
 
-# Tech Stack & Engineering Rationale
-* **Python** -> Standard programming interface for quantum computing.
-* **Qiskit** -> IBM's open-source SDK for designing and running quantum circuits.
-* **AerSimulator** -> High-performance classical simulator for quantum states.
+| Part | Where | What it does |
+|---|---|---|
+| Program | `quantum_phase_expectation.py` | Circuit, simulation and check |
 
-# Engineering Challenges Solved
-* **Qubit Ordering in IQFT Swap Gates**: Qiskit index mapping is little-endian, which reverses qubit order during measurements. The simulation solves this by implementing custom swap gates in the inverse QFT function, matching classical math specifications and preventing incorrect measurements.
+## Design decisions
 
-# Future Expansion
-* **Shor's Algorithm Integration**: Expand the IQFT module to simulate modular exponentiation for Shor's factoring.
-* **Quantum Noise Simulation**: Add noise profiles to the AerSimulator to simulate physical quantum hardware environments.
+- A gate with a known answer makes the result easy to check
 
-# Developer Notes
-This simulator was designed to explore quantum algorithm design, focusing on coordinate indexing and phase measurements in QFT circuits.
+## Run it
+
+```
+pip install qiskit qiskit-aer
+python quantum_phase_expectation.py
+```
+
+## Built with
+
+Python, Qiskit, Qiskit Aer
+
+## Known limits
+
+- Simulator without noise
+- Three qubits can only show steps of 1/8
