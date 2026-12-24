@@ -5,7 +5,7 @@ Uses a simulated quantum computer to find a hidden phase.
 <!-- demo:start -->
 [![Watch the demo of Quantum Phase Estimation](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/thumb.jpg)](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/)** (2:51, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/)** (2:51, AI voice) · [Google Drive](https://drive.google.com/file/d/1bCP8bmCGO2JOsP-o5C6d9jFGmlMQT9b7/view) · **[MP4 file](https://sreechakra180.github.io/project-videos/quantum-phase-estimation/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Completed - correct result
 <!-- demo:end -->
